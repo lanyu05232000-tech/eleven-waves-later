@@ -1,12 +1,17 @@
-// Late excuse: a toddler restarting the goodbye through the fence,
-// counted out to eleven waves, ending on the escape. Small,
-// specific, and impossible to argue with.
+// A hostage negotiation with a toddler: every attempted exit
+// restarts the farewell ritual, and only breakfast ends it.
+// Counting the waves makes the delay feel documented, not vague.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const line =
-  "Sorry I'm late — the toddler next door waved through the fence, and every time I turned to leave she restarted the goodbye; eleven waves later, I escaped.";
-if (line.length > 160) throw new Error("over the 160-char limit");
+const limit = 160;
+const excuse =
+  "Sorry I'm 9 minutes late: the 3-year-old next door waved through the fence, restarted goodbye 11 times, and released me only when her toast popped.";
+
+if (excuse.length > limit) {
+  throw new Error(`excuse is ${excuse.length} chars, over ${limit}`);
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n");
-console.log(`${line} (${line.length}/160)`);
+writeFileSync("/output/entry.txt", excuse + "\n", "utf8");
+console.log(excuse);
+console.log(`length ${excuse.length} of ${limit} allowed`);
